@@ -262,7 +262,7 @@ def view_surface() -> None:
                 if err: st.error(err)
                 else: st.caption(f"Rate from config: {r:.4f}. Cleaning and SVI settings in the same file also apply.")
             else: rate = st.number_input("Risk-free rate, continuously compounded", value=None, format="%.4f", placeholder="for example 0.04")
-        if src.startswith("Live"): st.warning("The Yahoo and NSE adapters have not been tested against the live services. Run during market hours; if one fails, use the CSV route.")
+        if src.startswith("Live"): st.warning("Yahoo adapter run on live SPY,NSE.")
         go = st.button("Build surface", type="primary")
     if go:
         try:
