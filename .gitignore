@@ -1,0 +1,28 @@
+# Virtual environments (never commit these: thousands of files, machine specific)
+.venv/
+venv/
+env/
+
+# Python caches and build output
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Generated results and downloaded data (re-create with `volkit demo` / `volkit research`)
+volkit_out/
+data/
+*.parquet
+
+# Secrets and local settings
+.env
+*.local.toml
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

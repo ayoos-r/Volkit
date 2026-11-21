@@ -1,0 +1,21 @@
+# Example configuration.  Pass with:  volkit snapshot --market SPY --config examples/config.toml
+# Only the settings you list are overridden; everything else keeps its default (see src/volkit/config.py).
+
+[markets.SPY]
+rate = 0.04            # continuously compounded risk-free rate.  The app reads this; you can override it there.  UPDATE IT to the current rate: there is deliberately no built-in default.
+
+[markets.NIFTY]
+rate = 0.065           # illustrative placeholder, not a recommendation: use the rate appropriate to the snapshot date
+
+[cleaning]
+# Live-data settings, in line with the reference garch-vol-surface project (sub-week options and illiquid strikes are noise on real chains).
+# The synthetic demo has no open-interest data, so the open-interest rule does not apply to it.
+max_rel_spread = 0.35         # drop quotes whose (ask - bid) / mid exceeds this
+min_mid_frac_of_spot = 0.001  # drop quotes cheaper than this fraction of spot
+min_days_to_expiry = 7.0      # sub-week options: microstructure noise, a main source of spikes at the short end
+max_abs_log_moneyness = 0.35
+min_open_interest = 10        # drop quotes with fewer open contracts AND no volume today (needs open_interest / volume columns)
+
+[svi]
+n_starts = 12                 # random restarts per expiry
+butterfly_penalty = 1000.0      # >0 adds a soft penalty for butterfly arbitrage (experimental); keeps wings from going negative-density
