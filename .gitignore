@@ -14,7 +14,7 @@ dist/
 
 # Generated results and downloaded data (re-create with `volkit demo` / `volkit research`)
 volkit_out/
-data/
+/data/
 *.parquet
 
 # Secrets and local settings
